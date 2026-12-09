@@ -72,8 +72,8 @@ and match Table 1, Table 2 and Table 4 of the paper.
 ## Installation
 
 ```bash
-git clone <this repository>
-cd PASMix_Detection
+git clone https://github.com/dudgjs0915/PASMix.git
+cd PASMix
 conda create -n pasmix python=3.10
 conda activate pasmix
 sh install.sh
