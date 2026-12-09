@@ -28,13 +28,18 @@ A detector trained only on GenImage SD v1.4 with PASMix generalizes zero-shot to
 
 | Model | Backbone | Training data | Download |
 | --- | --- | --- | --- |
-| PASMix (main model, Table 1) | PE-Core L/14 @336 (frozen) + adapters (blocks 0–2) + AI-density head | GenImage SD v1.4 (10k real + 10k fake) | [pasmix_pe_core_l14_336.pth](WEIGHTS_URL) (1.27 GB) |
+| PASMix (main model, Table 1) | PE-Core L/14 @336 (frozen) + adapters (blocks 0–2) + AI-density head | GenImage SD v1.4 (10k real + 10k fake) | [pasmix_pe_core_l14_336.pth](https://github.com/dudgjs0915/PASMix/releases/download/v1.0/pasmix_pe_core_l14_336.pth) (1.27 GB) |
 
 - `sha256`: `e6fc4b1da1fdc15a70a49e2c0997b4f5f8980495bac324836df122874a548d46`
 - The checkpoint is the full `state_dict` (frozen backbone + trainable adapters / heads) saved by the training run
   `pe_clip_large_336_freeze_adapter_dual_head_2026-04-25-23-19-48` (epoch 1, step 1249). The configuration of this run is
   [`training/config/detector/pasmix.yaml`](training/config/detector/pasmix.yaml).
-- Place it at `./weights/pasmix_pe_core_l14_336.pth`.
+- Place it at `./weights/pasmix_pe_core_l14_336.pth`:
+  ```bash
+  mkdir -p weights
+  wget -O weights/pasmix_pe_core_l14_336.pth https://github.com/dudgjs0915/PASMix/releases/download/v1.0/pasmix_pe_core_l14_336.pth
+  sha256sum weights/pasmix_pe_core_l14_336.pth
+  ```
 
 ## Main results
 
