@@ -87,12 +87,18 @@ The PE-Core L/14 backbone (`hf-hub:timm/PE-Core-L-14-336`) is downloaded automat
 
 ## Data preparation
 
-| Group | Datasets |
-| --- | --- |
-| Training | [GenImage](https://github.com/GenImage-Dataset/GenImage) SD v1.4 subset |
-| Standard | GenImage (Midjourney, SD v1.4, SD v1.5, ADM, GLIDE, Wukong, VQDM, BigGAN) |
-| Real-world AIGI | Chameleon, WildRF, SocialRF, CommunityAI |
-| Cross-task IMDL | CocoGlide, IMD2020, Columbia |
+| Group | Dataset | Paper | Official download | Notes |
+| --- | --- | --- | --- | --- |
+| Training / Standard | **GenImage** (SD v1.4 for training; Midjourney, SD v1.4, SD v1.5, ADM, GLIDE, Wukong, VQDM, BigGAN for testing) | [NeurIPS 2023](https://arxiv.org/abs/2306.08571) | [GitHub](https://github.com/GenImage-Dataset/GenImage) · [Google Drive](https://drive.google.com/drive/folders/1jGt10bwTbhEZuGXLyvrCuxOI0cBqQ1FS?usp=sharing) · [Baidu](https://pan.baidu.com/s/1i0OFqYN5i6oFAxeK6bIwRQ) (code: `ztf1`) | |
+| Real-world AIGI | **Chameleon** | [ICLR 2025](https://arxiv.org/abs/2406.19435) | [GitHub (AIDE)](https://github.com/shilinyan99/AIDE) | Available on request by e-mail to the authors (see their README); academic use only |
+| Real-world AIGI | **WildRF** | [arXiv 2024](https://arxiv.org/abs/2406.09398) | [GitHub (LaDeDa)](https://github.com/barcavia/RealTime-DeepfakeDetection-in-the-RealWorld) · [Project page](https://vision.huji.ac.il/ladeda) | Download link in the GitHub README |
+| Real-world AIGI | **SocialRF**, **CommunityAI** | [NeurIPS 2025 D&B](https://arxiv.org/abs/2505.12335) | [GitHub (AIGIBench)](https://github.com/HorizonTEL/AIGIBench) · [HuggingFace](https://huggingface.co/datasets/HorizonTEL/AIGIBench) · [Baidu](https://pan.baidu.com/s/1XTwfXlfqkGxAwYLxXuZbfA?pwd=sm6v) | Test subsets of AIGIBench |
+| Cross-task IMDL | **CocoGlide** | [CVPR 2023 (TruFor)](https://arxiv.org/abs/2212.10957) | [GitHub (TruFor)](https://github.com/grip-unina/TruFor) · [CocoGlide.zip](https://www.grip.unina.it/download/prog/TruFor/CocoGlide.zip) | Non-profit use |
+| Cross-task IMDL | **IMD2020** | [WACVW 2020](https://doi.org/10.1109/WACVW50321.2020.9096940) | [Official page (UTIA)](https://staff.utia.cas.cz/novozada/db/) | We use the real-life manipulated subset (originals + manipulated images) |
+| Cross-task IMDL | **Columbia** (Uncompressed Image Splicing Detection) | [ICME 2006](https://doi.org/10.1109/ICME.2006.262447) | [Official page (Columbia DVMM)](https://www.ee.columbia.edu/ln/dvmm/downloads/authsplcuncmp/) | Download form on the official page |
+| Face deepfake (Table 5) | FF++, Celeb-DF v1/v2, DFD, DFDC, DFDCP, FaceShifter | – | [DeepfakeBench](https://github.com/SCLBD/DeepfakeBench) | Preprocessed by the DeepfakeBench protocol |
+
+Please follow the license / terms of use of each dataset.
 
 Each dataset is described by a JSON file in `preprocessing/dataset_json/` (`{dataset: {label_name: {split: [paths]}}}`).
 
