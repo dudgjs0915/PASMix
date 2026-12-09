@@ -1,0 +1,52 @@
+preprocess:
+  dataset_name:
+    choices:
+      # Deepfake
+      - FaceForensics++
+      - Celeb-DF-v1
+      - Celeb-DF-v2
+      - DFDCP
+      - DFDC
+      - DeepFakeDetection
+
+      # AIGI
+      - Chameleon
+      - genimage
+      - AIGCDetectionBenchMark
+      - ForenSynths
+      - WildRF
+      - SocialRF
+      - CommunityAI
+      
+      # IMDL
+      - bcm_COCO
+      - bcmc_COCO
+      - Carvalho
+      - CASIA_v2
+      - cm_COCO
+      - CocoGlide
+      - Columbia
+      - CoMoFoD
+      - COVERAGE
+      - FantasticReality
+      - GRIP
+      - IF_OSN
+      - IMD2020
+      - NC16
+      - sp_COCO
+      - tampDPR
+
+      # Data Aug
+      - patch_size_multi_grid_dataaug
+      - patch_size_multi_grid_dataaug_5000
+
+      # Ablation Study
+      - ablation_study_dataset_n2
+      - ablation_study_dataset_n4
+
+    # Set the dataset you want to preprocess as the default.
+    default: "genimage"
+  dataset_root_path:
+    type: str
+    # Root folder that contains the raw dataset (e.g. ./datasets/genimage, ./datasets/Chameleon, ...).
+    default: "./datasets/"

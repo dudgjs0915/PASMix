@@ -1,0 +1,137 @@
+# PASMix: Patch-Aware Spatial Mix for Fake Image Detection
+# This config reproduces the main model reported in the paper
+# (log: pe_clip_large_336_freeze_adapter_dual_head_2026-04-25-23-19-48).
+# Values below are identical to the configuration recorded in that run's training.log.
+# NOTE: `log_dir` and `cache_dir` are set in training/config/train_config.yaml (it overrides this file).
+
+# model setting
+model_name: pe_clip_large_336_freeze_adapter_dual_head   # frozen PE-Core L/14 @336 (timm/PE-Core-L-14-336)
+backbone_name: vit
+
+# adapter (inserted before transformer blocks 0, 1, 2; bottleneck 1024/16 = 64)
+adapter_layer: [0, 1, 2]
+adapter_reduction: 16
+
+# auxiliary AI-density (fake-ratio) head
+use_fake_ratio_label: true
+ratio_loss_weight: 5
+
+# backbone setting
+backbone_config:
+  mode: original
+  num_classes: 2
+  inc: 3
+  dropout: false
+
+# dataset
+train_dataset: [gen_stable_diffusion_v_1_4_10k]   # GenImage SD v1.4, 10k real + 10k fake
+test_dataset: [
+  # Standard: GenImage
+  gen_Midjourney, gen_stable_diffusion_v_1_4, gen_stable_diffusion_v_1_5, gen_ADM,
+  gen_glide, gen_wukong, gen_VQDM, gen_BigGAN,
+  # Real-world AIGI
+  Chameleon, CommunityAI, WildRF, SocialRF,
+  # Zero-shot cross-task IMDL
+  CocoGlide, IMD2020, Columbia,
+  ]
+
+train_batchSize: 16
+test_batchSize: 16
+workers: 8
+resolution: 336
+
+# PASMix
+use_pasmix: true
+pasmix_parameter:
+  enable: true
+  prob: 0.5          # probability of replacing a training sample with a PASMix composite
+  patch_size: 0      # 0 = sample uniformly from {14, 28, 42, 56, 84, 112, 168} at every step
+  min_k: 2           # number of source images (regions)
+  max_k: 2
+  save_debug_images: false
+  save_debug_max: 200
+  save_debug_dir: ./results/pasmix_debug
+image_perturbation_parameter:
+  enable: true
+  mode: random # options: random, either, both
+  prob: 0.5
+  jpeg_prob: 0.5
+  blur_prob: 0.3
+  noise_prob: 0.3
+  brightness_prob: 0.3
+  jpeg_quality_low: 60
+  jpeg_quality_high: 95
+  blur_kernel_choices: [3, 5]
+  noise_std_low: 2.0
+  noise_std_high: 10.0
+  brightness_low: 0.85
+  brightness_high: 1.15
+  contrast_low: 0.85
+  contrast_high: 1.15
+mask_generator_parameter:
+  mode: manhattan # options: manhattan, random
+  shape_warp_prob: 0.9
+  shape_warp_strength: 1.0
+  region_bias_strength: 1.5
+image_shuffle_parameter:
+  enable: false
+  prob: 1.0
+  keep_identity_prob: 0.0
+
+# data augmentation (disabled; PASMix applies its own perturbations)
+use_data_augmentation: false
+data_aug:
+  flip_prob: 0.5
+  rotate_prob: 0.5
+  rotate_limit: [-10, 10]
+  blur_prob: 0.5
+  blur_limit: [3, 7]
+  brightness_prob: 0.5
+  brightness_limit: [-0.1, 0.1]
+  contrast_limit: [-0.1, 0.1]
+  quality_lower: 40
+  quality_upper: 100
+
+# mean and std for normalization
+mean: [0.485, 0.456, 0.406]
+std: [0.229, 0.224, 0.225]
+
+# optimizer config
+optimizer:
+  type: adamw
+  adam:
+    lr: 0.0001
+    beta1: 0.9
+    beta2: 0.999
+    eps: 0.00000001
+    weight_decay: 0.0005
+    amsgrad: false
+  adamw:
+    lr: 0.001
+    weight_decay: 0.0005
+  sgd:
+    lr: 0.0002
+    momentum: 0.9
+    weight_decay: 0.0005
+
+# training config
+lr_scheduler: null
+nEpochs: 10
+start_epoch: 0
+save_epoch: 1
+rec_iter: 100
+logdir: ./logs
+manualSeed: 1024
+save_ckpt: true
+save_feat: true
+
+# loss function
+loss_func: cross_entropy
+losstype: null
+
+# metric
+metric_scoring: acc
+
+# cuda
+cuda: true
+cudnn: true

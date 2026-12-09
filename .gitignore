@@ -1,0 +1,39 @@
+﻿# Basic Ignore
+*.xlsx
+.idea/
+*__pycache__*
+*.vscode*
+*.DS_Store
+wandb/
+logs/
+*.log
+*.pyc
+*.dat
+*.pth
+*.pkl
+*.png
+
+# datasets related files
+datasets/*
+!datasets/readme.md
+dataset_json/*.json
+dataset_json_30k/*.json
+datasets_DeepfakeBench/
+
+training/pretrained/
+preprocessing/dataset_json/*.json
+preprocessing/dataset_json_30k/*.json
+preprocessing/dataset_json_*/*.json
+
+*_check.py
+secrete_project_config.py
+# local-only artifacts
+pretrained_weights
+pretrained_weights/
+weights/
+path/
+results/
+logs_v2/
+
+# released training split (relative paths)
+!preprocessing/splits/*.json

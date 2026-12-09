@@ -1,0 +1,125 @@
+mode: train
+dry_run: false
+rgb_dir: ''
+dataset_json_folder: './preprocessing/dataset_json'
+# dataset_json_folder: './preprocessing/dataset_json_30k'
+SWA: False
+save_avg: True
+log_dir: ./logs/training/
+cache_dir: ./pretrained_weights   # HuggingFace cache dir for timm/PE-Core-L-14-336
+
+
+AIGI: ["gen_Midjourney", "gen_stable_diffusion_v_1_4", "gen_stable_diffusion_v_1_5", "gen_ADM", "gen_glide", "gen_wukong", "gen_VQDM", "gen_BigGAN", "Chameleon"]
+IMDL: ["CASIA_v2", "COVERAGE", "CocoGlide", "NC16", "IMD2020", "FantasticReality", "Columbia", "Carvalho", "CoMoFoD", "GRIP"]
+Deepfake: ["FF-DF", "FF-F2F", "FF-FS", "FF-NT", "FaceShifter", "DFDC", "DFDCP", "DeepFakeDetection", "Celeb-DF-v1", "Celeb-DF-v2", "UADFV"]
+
+
+# label settings
+label_dict:
+  # genimage
+  gen_real: 0
+  gen_fake: 1
+  Chameleon_real: 0
+  Chameleon_fake: 1
+  Columbia_auth: 0
+  Columbia_tamp: 1
+  FantasticReality_auth: 0
+  FantasticReality_tamp: 1
+  CASIA_v2_auth: 0
+  CASIA_v2_tamp: 1
+  COVERAGE_auth: 0
+  COVERAGE_tamp: 1
+  CocoGlide_auth: 0
+  CocoGlide_tamp: 1
+  NC16_auth: 0
+  NC16_tamp: 1
+  IMD2020_auth: 0
+  IMD2020_tamp: 1
+  Carvalho_auth: 0
+  Carvalho_tamp: 1
+  CoMoFoD_auth: 0
+  CoMoFoD_tamp: 1
+  GRIP_auth: 0
+  GRIP_tamp: 1
+  patch_size_multi_grid_dataaug_auth: 0
+  patch_size_multi_grid_dataaug_tamp: 1
+  patch_size_multi_grid_dataaug_5000_auth: 0
+  patch_size_multi_grid_dataaug_5000_tamp: 1
+  pasmix_real: 0
+  pasmix_fake: 1
+  CommunityAI_real: 0
+  CommunityAI_fake: 1
+  WildRF_real: 0
+  WildRF_fake: 1
+  SocialRF_real: 0
+  SocialRF_fake: 1
+  
+  # Ablation Study
+  ablation_study_dataset_n4_auth: 0
+  ablation_study_dataset_n4_tamp: 1
+  ablation_study_dataset_n2_auth: 0
+  ablation_study_dataset_n2_tamp: 1
+
+  # Deepfake
+    # DFD
+  DFD_fake: 1
+  DFD_real: 0
+  # FF++ + FaceShifter(FF-real+FF-FH)
+  FF-SH: 1
+  FF-F2F: 1
+  FF-DF: 1
+  FF-FS: 1
+  FF-NT: 1
+  FF-FH: 1
+  FF-real: 0
+  # CelebDF
+  CelebDFv1_real: 0
+  CelebDFv1_fake: 1
+  CelebDFv2_real: 0
+  CelebDFv2_fake: 1
+  # DFDCP
+  DFDCP_Real: 0
+  DFDCP_FakeA: 1
+  DFDCP_FakeB: 1
+  # DFDC
+  DFDC_Fake: 1
+  DFDC_Real: 0
+  # DeeperForensics-1.0
+  DF_fake: 1
+  DF_real: 0
+  # UADFV
+  UADFV_Fake: 1
+  UADFV_Real: 0
+  # Roop
+  roop_Real: 0
+  roop_Fake: 1
+  # Forensynths
+  forensynths_real: 0
+  forensynths_fake: 1
+
+  # Midjourney_real: 0
+  # Midjourney_fake: 1
+  # ADM_real: 0
+  # ADM_fake: 1
+  # BigGAN_real: 0
+  # BigGAN_fake: 1
+  # glide_real: 0
+  # glide_fake: 1
+  # VQDM_real: 0
+  # VQDM_fake: 1
+  # stable_diffusion_v_1_4_real: 0
+  # stable_diffusion_v_1_4_fake: 1
+
+# type_dict:
+#   Midjourney_real: 0
+#   Midjourney_fake: 1
+#   ADM_real: 0
+#   ADM_fake: 2
+#   BigGAN_real: 0
+#   BigGAN_fake: 3
+#   glide_real: 0
+#   glide_fake: 4
+#   VQDM_real: 0
+#   VQDM_fake: 5
+#   stable_diffusion_v_1_4_real: 0
+#   stable_diffusion_v_1_4_fake: 6
